@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spaceman Academy — Super Continent Test Series | Amino Acids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#3D4FE0;
+  --brand-dark:#1E2875;
+  --brand-darker:#11154A;
+  --brand-bg:#EEF1FE;
+  --brand-border:#C7D2FE;
+  --page-bg:#F4F6FC;
+  --green:#16A34A; --green-bg:#DCFCE7;
+  --red:#DC2626; --red-bg:#FEE2E2;
+  --amber:#D97706; --amber-bg:#FEF3C7;
+  --gray:#6B7280; --gray-bg:#F3F4F6;
+  --border:#E5E7EB;
+  --text:#1F2937; --text2:#4B5563; --text3:#9CA3AF;
+  --white:#fff;
+  --radius:18px;
+  --shadow:0 1px 3px rgba(20,30,80,.06),0 10px 28px rgba(20,30,80,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  background:var(--page-bg);
+  background-image:radial-gradient(circle, rgba(61,79,224,0.08) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--text);
+  min-height:100vh;
+  -webkit-user-select:none; user-select:none;
+}
+.screen{display:none; min-height:100vh;}
+.screen.active{display:block;}
+button{font-family:inherit;}
+input{font-family:inherit; -webkit-user-select:text; user-select:text;}
+
+/* ── TOPBAR ── */
+.topbar{display:flex; justify-content:space-between; align-items:center; padding:14px 32px; background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50;}
+.topbar-left{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+.logo-text{font-size:20px; font-weight:800; color:var(--brand-dark); letter-spacing:-.5px;}
+.logo-sub{font-size:10px; font-weight:600; color:var(--text3); letter-spacing:.1em; text-transform:uppercase; display:block; margin-top:-2px;}
+.topbar-sep{color:var(--border); font-weight:300;}
+.topbar-testname{color:var(--text2); font-weight:600; font-size:15px;}
+.topbar-right{display:flex; align-items:center; gap:12px;}
+.timer-pill{background:var(--brand-bg); color:var(--brand-dark); font-weight:700; padding:9px 18px; border-radius:999px; display:flex; align-items:center; gap:6px; font-size:14px;}
+.timer-pill.warn{background:var(--red-bg); color:var(--red);}
+.btn-submit-top{background:var(--brand-dark); color:#fff; font-weight:700; padding:11px 24px; border-radius:10px; border:none; cursor:pointer; font-size:14px;}
+.btn-submit-top:hover{background:var(--brand-darker);}
+.vio-pill{background:var(--red-bg); color:var(--red); font-weight:700; padding:8px 14px; border-radius:999px; font-size:12.5px;}
+
+/* ── LOGIN ── */
+.login-wrap{max-width:420px; margin:90px auto; background:#fff; border-radius:20px; box-shadow:var(--shadow); padding:44px 40px; text-align:center;}
+.login-title{font-size:22px; font-weight:800; color:var(--brand-dark); margin-bottom:6px;}
+.login-badge{display:inline-block; background:var(--brand-bg); color:var(--brand); font-weight:700; font-size:11px; letter-spacing:.1em; padding:5px 14px; border-radius:999px; margin-bottom:24px; text-transform:uppercase;}
+.login-sub{color:var(--text3); font-size:14px; margin-bottom:28px;}
+.login-field{margin-bottom:16px; text-align:left;}
+.login-field label{display:block; font-size:13px; font-weight:600; color:var(--text2); margin-bottom:6px;}
+.login-field input{width:100%; padding:13px 16px; border:1.5px solid var(--border); border-radius:10px; font-size:15px;}
+.login-field input:focus{outline:none; border-color:var(--brand);}
+.login-error{color:var(--red); font-size:13px; margin:-4px 0 14px; display:none; text-align:left;}
+.btn-login{width:100%; padding:16px; border:none; border-radius:12px; font-size:15px; font-weight:700; cursor:not-allowed; background:#C7CBE0; color:#fff; margin-top:8px; transition:.2s;}
+.btn-login.enabled{background:var(--brand-dark); cursor:pointer;}
+.btn-login.enabled:hover{background:var(--brand-darker);}
+.login-meta{margin-top:20px; font-size:12px; color:var(--text3);}
+
+/* ── EXAM SCREEN ── */
+.exam-wrap{display:grid; grid-template-columns:1fr 320px; gap:24px; max-width:1180px; margin:24px auto 60px; padding:0 24px; position:relative; z-index:1;}
+.stabs{display:flex; gap:10px; margin-bottom:16px;}
+.stab{flex:1; text-align:center; padding:13px; border-radius:12px; background:#fff; border:1.5px solid var(--border); color:var(--text2); font-weight:700; font-size:13.5px; cursor:pointer; box-shadow:var(--shadow);}
+.stab.active{background:var(--brand-dark); color:#fff; border-color:var(--brand-dark);}
+.stab-badge{display:block; font-size:11px; font-weight:600; opacity:.75; margin-top:3px;}
+.qcard{background:#fff; border-radius:20px; box-shadow:var(--shadow); padding:32px 36px;}
+.qcard-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; padding-bottom:18px; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:10px;}
+.qcard-top-left{display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+.topic-tag{background:var(--brand-bg); color:var(--brand); font-weight:700; font-size:11.5px; letter-spacing:.05em; padding:6px 14px; border-radius:8px; text-transform:uppercase;}
+.qnum{font-weight:700; color:var(--text); font-size:15px;}
+.marks-badge{font-size:13px; font-weight:700; white-space:nowrap;}
+.marks-pos{color:var(--green);}
+.marks-neg{color:var(--red);}
+.qtext{font-size:17px; color:var(--text); line-height:1.7; margin-bottom:28px; white-space:pre-line;}
+.qstem{white-space:pre-line;}
+.match-table,.data-table{border-collapse:collapse; margin:14px 0 4px; width:100%; font-size:15px;}
+.match-table th,.data-table th{background:#EEF1FB; color:var(--brand-dark); text-align:left; padding:9px 12px; border:1px solid #D7DCEA; font-weight:700;}
+.match-table td,.data-table td{padding:9px 12px; border:1px solid #E5E7EB; vertical-align:top; color:var(--text); white-space:normal;}
+.match-table td:first-child{width:42%;}
+.q-after{white-space:pre-line; margin-top:14px; font-weight:600;}
+.opt{display:flex; align-items:center; gap:14px; padding:16px 18px; border:1.5px solid var(--border); border-radius:12px; margin-bottom:12px; cursor:pointer; transition:.13s;}
+.opt:hover{border-color:var(--brand-border); background:#FAFBFF;}
+.opt.selected{background:var(--brand-bg); border-color:var(--brand);}
+.opt-badge{width:30px; height:30px; border-radius:50%; border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; color:var(--text2); flex-shrink:0; background:#fff;}
+.opt.selected .opt-badge{background:var(--brand); color:#fff; border-color:var(--brand);}
+.opt-text{font-size:15px; color:var(--text); line-height:1.5;}
+.qcard-actions{display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:22px; border-top:1px solid var(--border); flex-wrap:wrap; gap:12px;}
+.actions-left{display:flex; gap:10px;}
+.actions-right{display:flex; gap:10px;}
+.btn-mark{background:var(--amber-bg); color:var(--amber); border:1px solid #FDE68A; font-weight:700; padding:11px 18px; border-radius:10px; cursor:pointer; font-size:13.5px;}
+.btn-mark.active{background:var(--amber); color:#fff; border-color:var(--amber);}
+.btn-clear{background:var(--red-bg); color:var(--red); border:1px solid #FECACA; font-weight:700; padding:11px 18px; border-radius:10px; cursor:pointer; font-size:13.5px;}
+.btn-prev{background:var(--gray-bg); color:var(--text3); border:1px solid var(--border); font-weight:700; padding:11px 24px; border-radius:10px; cursor:not-allowed; font-size:13.5px;}
+.btn-prev.enabled{color:var(--text2); cursor:pointer;}
+.btn-prev.enabled:hover{background:var(--border);}
+.btn-next{background:var(--brand-dark); color:#fff; border:none; font-weight:700; padding:11px 28px; border-radius:10px; cursor:pointer; font-size:13.5px;}
+.btn-next:hover{background:var(--brand-darker);}
+.btn-move{background:var(--amber); color:#fff;}
+.btn-move:hover{background:#B45309;}
+
+.sidebar{background:#fff; border-radius:20px; box-shadow:var(--shadow); padding:24px; height:fit-content; position:sticky; top:84px;}
+.sb-title{font-weight:800; color:var(--brand-dark); font-size:16px; margin-bottom:16px;}
+.sb-legend{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:20px;}
+.sb-legend-item{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--text2); font-weight:500;}
+.sb-swatch{width:13px; height:13px; border-radius:3px; flex-shrink:0;}
+.palette-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:20px;}
+.pnum{aspect-ratio:1; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; cursor:pointer; border:1.5px solid var(--border); background:#fff; color:var(--text2);}
+.pnum.current{border-color:var(--brand-dark); box-shadow:0 0 0 2px var(--brand-bg);}
+.pnum.not-answered{background:var(--red-bg); color:var(--red); border-color:transparent;}
+.pnum.answered{background:var(--green); color:#fff; border-color:transparent;}
+.pnum.marked{background:var(--amber); color:#fff; border-color:transparent;}
+.btn-submit-side{width:100%; background:var(--brand-dark); color:#fff; font-weight:700; padding:15px; border:none; border-radius:12px; cursor:pointer; font-size:14.5px;}
+.btn-submit-side:hover{background:var(--brand-darker);}
+
+/* ── WATERMARK ── */
+.wm-overlay{position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden;}
+.wm-row{display:flex; white-space:nowrap; opacity:.05; gap:80px; margin-bottom:90px; transform:rotate(-30deg); transform-origin:left center;}
+.wm-row span{font-size:18px; font-weight:700; color:var(--brand-dark); letter-spacing:.05em;}
+
+/* ── WARNING OVERLAY ── */
+#warning-overlay{display:none; position:fixed; inset:0; background:rgba(17,21,74,.55); z-index:200; align-items:center; justify-content:center;}
+.warning-box{background:#fff; border-radius:18px; padding:34px 38px; max-width:420px; text-align:center; box-shadow:var(--shadow);}
+.warning-icon{font-size:38px; margin-bottom:10px;}
+.warning-title{font-size:18px; font-weight:800; color:var(--red); margin-bottom:10px;}
+.warning-body{font-size:14px; color:var(--text2); line-height:1.6; margin-bottom:22px;}
+.warning-btn{background:var(--brand-dark); color:#fff; border:none; padding:12px 30px; border-radius:10px; font-weight:700; cursor:pointer; font-size:14px;}
+
+/* ── ALERT MODAL ── */
+#alert-overlay{display:none; position:fixed; inset:0; background:rgba(17,21,74,.5); z-index:201; align-items:center; justify-content:center;}
+.alert-box{background:#fff; border-radius:16px; padding:28px 32px; max-width:380px; text-align:center; box-shadow:var(--shadow);}
+.alert-box p{font-size:14.5px; color:var(--text2); line-height:1.6; margin-bottom:18px;}
+.alert-btn{background:var(--brand-dark); color:#fff; border:none; padding:11px 28px; border-radius:10px; font-weight:700; cursor:pointer;}
+
+/* ── RESULT SCREEN ── */
+.result-wrap{max-width:900px; margin:36px auto 60px; padding:0 24px;}
+.score-card{background:linear-gradient(135deg,var(--brand-dark),var(--brand-darker)); border-radius:20px; padding:44px 48px; color:#fff; position:relative; overflow:hidden; text-align:center; margin-bottom:24px;}
+.score-card::after{content:"🧬"; position:absolute; right:-10px; bottom:-30px; font-size:160px; opacity:.07; transform:rotate(-12deg);}
+.score-eyebrow{font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.55); font-weight:700; position:relative; z-index:1;}
+.score-big-row{display:flex; align-items:baseline; justify-content:center; gap:6px; margin:10px 0; position:relative; z-index:1;}
+.score-big{font-size:54px; font-weight:800; line-height:1;}
+.score-max{font-size:24px; font-weight:500; color:rgba(255,255,255,.55);}
+.score-msg{font-size:14.5px; color:rgba(255,255,255,.88); max-width:480px; margin:0 auto; position:relative; z-index:1; line-height:1.6;}
+.stat-grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:24px;}
+.stat4{background:#fff; border-radius:16px; padding:22px 10px; text-align:center; box-shadow:var(--shadow);}
+.stat4-val{font-size:25px; font-weight:800;}
+.stat4-lbl{font-size:10.5px; letter-spacing:.06em; color:var(--text3); text-transform:uppercase; margin-top:5px; font-weight:600;}
+.tier-card{background:#fff; border-radius:18px; padding:30px 32px; box-shadow:var(--shadow); margin-bottom:24px; text-align:center;}
+.tier-badge{display:inline-block; padding:9px 22px; border-radius:999px; font-weight:800; font-size:14px; margin-bottom:14px;}
+.tier-msg{font-size:15px; color:var(--text2); line-height:1.65; max-width:580px; margin:0 auto;}
+
+.topic-block{background:#fff; border-radius:18px; padding:28px 32px; box-shadow:var(--shadow); margin-bottom:24px;}
+.topic-block-hdr{font-size:16px; font-weight:800; color:var(--brand-dark); margin-bottom:18px;}
+.topic-bar-row{margin-bottom:16px;}
+.topic-bar-label{display:flex; justify-content:space-between; font-size:13.5px; color:var(--text2); margin-bottom:7px; font-weight:600;}
+.topic-bar-track{height:9px; background:var(--gray-bg); border-radius:6px; overflow:hidden;}
+.topic-bar-fill{height:100%; background:var(--brand); border-radius:6px; transition:width .4s;}
+
+/* ── PERFORMANCE REVIEW (compact, no full question) ── */
+.perf-block{background:#fff; border-radius:18px; padding:28px 32px; box-shadow:var(--shadow); margin-bottom:24px;}
+.perf-block-hdr{font-size:16px; font-weight:800; color:var(--brand-dark); margin-bottom:4px;}
+.perf-block-sub{font-size:12.5px; color:var(--text3); margin-bottom:18px;}
+.perf-row{border-radius:12px; margin-bottom:10px; overflow:hidden; border:1.5px solid var(--border);}
+.perf-row-header{display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:var(--gray-bg);}
+.perf-row-left{display:flex; align-items:center; gap:10px;}
+.perf-qnum{font-weight:700; color:var(--text); font-size:13.5px; min-width:28px;}
+.perf-topic{font-size:11.5px; color:var(--text3); background:#fff; border:1px solid var(--border); padding:4px 10px; border-radius:6px;}
+.perf-status{font-size:12px; font-weight:700; padding:5px 14px; border-radius:20px; white-space:nowrap;}
+.perf-status.correct{background:var(--green-bg); color:var(--green);}
+.perf-status.wrong{background:var(--red-bg); color:var(--red);}
+.perf-status.skipped{background:#fff; color:var(--text3); border:1px solid var(--border);}
+.perf-detail{padding:14px 16px; font-size:13.5px; line-height:1.6; border-top:1px solid var(--border);}
+.perf-your-answer{color:var(--red); font-weight:600; margin-bottom:4px;}
+.perf-correct-answer{color:var(--green); font-weight:600; margin-bottom:8px;}
+.perf-explanation{color:var(--text2);}
+.perf-explanation strong{color:var(--text); font-weight:700;}
+.perf-skipped-note{color:var(--text3); font-style:italic;}
+
+/* download / action buttons */
+.result-actions{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px;}
+.btn-download{flex:1; min-width:160px; background:#fff; border:1.5px solid var(--border); color:var(--text2); font-weight:700; padding:16px; border-radius:14px; cursor:pointer; font-size:14px;}
+.btn-download:hover{background:var(--gray-bg);}
+
+@media(max-width:860px){
+  .exam-wrap{grid-template-columns:1fr;}
+  .sidebar{position:static;}
+  .stat-grid4{grid-template-columns:repeat(2,1fr);}
+  .qcard{padding:24px 20px;}
+  .result-actions{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+
+<!-- ═══════════ LOGIN ═══════════ -->
+<div id="screen-login" class="screen active">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div>
+        <img src="data:image/png;base64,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" style="height:44px;width:auto;display:block;">
+      </div>
+    </div>
+  </div>
+  <div class="login-wrap">
+    <div class="login-title" id="login-title">Amino Acids</div>
+    <div class="login-badge">🌍 Super Continent Test Series · CSIR NET Mock</div>
+    <div class="login-sub">Enter your details to begin the test</div>
+    <div class="login-field">
+      <label>Full Name</label>
+      <input type="text" id="login-name" placeholder="Enter your full name" oninput="validateLogin()" autocomplete="off">
+    </div>
+    <div class="login-field">
+      <label>Email Address</label>
+      <input type="email" id="login-email" placeholder="you@example.com" oninput="validateLogin()" autocomplete="off">
+    </div>
+    <div class="login-field">
+      <label>Test Code</label>
+      <input type="text" id="login-code" placeholder="Enter your test code" oninput="validateLogin()" autocomplete="off">
+    </div>
+    <div class="login-error" id="login-error"></div>
+    <button class="btn-login" id="btn-login" onclick="doLogin()" disabled>Start Test</button>
+    <div class="login-meta">One submission per code · Spaceman Academy for Life Sciences</div>
+  </div>
+</div>
+
+<!-- ═══════════ EXAM SCREEN ═══════════ -->
+<div id="screen-exam" class="screen">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div>
+        <img src="data:image/png;base64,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" style="height:44px;width:auto;display:block;">
+      </div>
+      <span class="topbar-sep">|</span>
+      <span class="topbar-testname" id="tb-testname"></span>
+    </div>
+    <div class="topbar-right">
+      <span class="vio-pill" id="vio-pill" style="display:none;">⚠ <span id="vio-count">0</span> flagged</span>
+      <div class="timer-pill" id="timer-pill">⏱ <span id="timer-val">--:--</span></div>
+      <button class="btn-submit-top" onclick="confirmSubmit()">Submit Test</button>
+    </div>
+  </div>
+
+  <div class="exam-wrap">
+    <div>
+      <div class="stabs" id="stabs"></div>
+      <div class="qcard">
+        <div class="qcard-top">
+          <div class="qcard-top-left">
+            <span class="topic-tag" id="q-topic"></span>
+            <span class="qnum" id="q-num"></span>
+          </div>
+          <div class="marks-badge"><span class="marks-pos" id="marks-pos"></span> / <span class="marks-neg" id="marks-neg"></span></div>
+        </div>
+        <div class="qtext" id="q-text"></div>
+        <div id="q-opts"></div>
+        <div class="qcard-actions">
+          <div class="actions-left">
+            <button class="btn-mark" id="btn-mark" onclick="toggleMark()">★ Mark for Review</button>
+            <button class="btn-clear" onclick="clearResponse()">✕ Clear Response</button>
+          </div>
+          <div class="actions-right">
+            <button class="btn-prev" id="btn-prev" onclick="goPrev()">← Previous</button>
+            <button class="btn-next" id="btn-next" onclick="goNext()">Save &amp; Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="sb-title" id="palette-title">Question Palette</div>
+      <div class="sb-legend">
+        <div class="sb-legend-item"><div class="sb-swatch" style="background:#fff;border:1.5px solid var(--border);"></div>Not visited</div>
+        <div class="sb-legend-item"><div class="sb-swatch" style="background:var(--red);"></div>Not answered</div>
+        <div class="sb-legend-item"><div class="sb-swatch" style="background:var(--green);"></div>Answered</div>
+        <div class="sb-legend-item"><div class="sb-swatch" style="background:var(--amber);"></div>Marked</div>
+      </div>
+      <div class="palette-grid" id="palette-grid"></div>
+      <button class="btn-submit-side" onclick="confirmSubmit()">Submit Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ RESULT SCREEN ═══════════ -->
+<div id="screen-result" class="screen">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div>
+        <img src="data:image/png;base64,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" style="height:44px;width:auto;display:block;">
+      </div>
+    </div>
+  </div>
+
+  <div class="result-wrap">
+    <div class="score-card">
+      <div class="score-eyebrow">Super Continent Test Series · Amino Acids</div>
+      <div class="score-big-row">
+        <span class="score-big" id="res-score"></span>
+        <span class="score-max" id="res-max"></span>
+      </div>
+      <div class="score-msg" id="res-quickmsg"></div>
+    </div>
+
+    <div class="stat-grid4">
+      <div class="stat4"><div class="stat4-val" style="color:var(--green)" id="res-correct"></div><div class="stat4-lbl">Correct</div></div>
+      <div class="stat4"><div class="stat4-val" style="color:var(--red)" id="res-incorrect"></div><div class="stat4-lbl">Incorrect</div></div>
+      <div class="stat4"><div class="stat4-val" style="color:var(--text3)" id="res-skipped"></div><div class="stat4-lbl">Skipped</div></div>
+      <div class="stat4"><div class="stat4-val" style="color:var(--brand)" id="res-time"></div><div class="stat4-lbl">Time Taken</div></div>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-badge" id="tier-badge"></div>
+      <div class="tier-msg" id="tier-msg"></div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-block-hdr">Topic-wise Performance</div>
+      <div id="topic-bars"></div>
+    </div>
+
+    <div class="perf-block">
+      <div class="perf-block-hdr">Question Review</div>
+      <div class="perf-block-sub">Your answer · Correct answer · Explanation — question text not shown to protect integrity.</div>
+      <div id="perf-list"></div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn-download" onclick="downloadReport()" style="flex:1;">⬇ Download Report</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ WARNING OVERLAY ═══════════ -->
+<div id="warning-overlay">
+  <div class="warning-box">
+    <div class="warning-icon">⚠️</div>
+    <div class="warning-title">Activity Flagged</div>
+    <div class="warning-body" id="warning-text"></div>
+    <button class="warning-btn" onclick="closeWarning()">Continue Test</button>
+  </div>
+</div>
+
+<!-- ═══════════ ALERT MODAL ═══════════ -->
+<div id="alert-overlay">
+  <div class="alert-box">
+    <p id="alert-msg"></p>
+    <button class="alert-btn" onclick="closeAlert()">OK</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// ⚙️  TEST CONFIGURATION
+// ───────────────────────────────────────────────────────────
+// TO MAKE A NEW TEST, change only these 4 things:
+//   1. VALID_CODES  → the student codes for this test (below)
+//   2. TEST_NAME    → shown in header, email subject, report
+//   3. TEST_TITLE   → big heading on the login screen
+//   4. TEST_PREFIX  → short tag (e.g. "GEN", "AA") + the SECTIONS bank
+// Results email straight to NOTIFY_EMAIL via FormSubmit — no backend.
+// MAX_VIOLATIONS sets the auto-submit threshold.
+// ═══════════════════════════════════════════════════════════
+const VALID_CODES = [
+  "SPALIN482",      // Lingesh
+  "SPASUN315",      // Sundar
+  "SPAAMU927",      // Amuthanmaran
+  "SPAMAN648",      // Manoj
+  "SPANUR154",      // Nursath
+  "SPASHA873",      // Shafi
+  "SPAPRI296",      // Priya
+  "SPAPAV614",      // Pavithra
+  "COM1mvDMGB",    // Student 01
+  "COM2WHlcUg",    // Student 02
+  "COM3P6yfaG",    // Student 03
+  "COM4cyufxb",    // Student 04
+  "COM5AQrc3z",    // Student 05
+  "COM65THIaV",    // Student 06
+  "COM78io2XT",    // Student 07
+  "COM88Cu2Ie",    // Student 08
+  "COM9h7FHiu",    // Student 09
+  "COM10bxMSuY",    // Student 10
+  "COM115pzn0M",    // Student 11
+  "COM12d0c1Pz",    // Student 12
+  "COM13cKGXMr",    // Student 13
+  "COM147uRUNa",    // Student 14
+  "COM15vsGJz3",    // Student 15
+  "COM16esNH7C",    // Student 16
+  "COM17Kh4a34",    // Student 17
+  "COM18Ay7NXE",    // Student 18
+  "COM192clEd8",    // Student 19
+  "COM20v3ftpS",    // Student 20
+  "COM21hLBGlt",    // Student 21
+  "COM220k4TJD",    // Student 22
+  "COM23gTHgZZ",    // Student 23
+  "COM24rIamWP",    // Student 24
+  "COM25EsX03Y",    // Student 25
+  "COM26P1Hxef",    // Student 26
+  "COM27YTpFvK",    // Student 27
+  "COM28cLh2Xv",    // Student 28
+  "COM29ZySD1J",    // Student 29
+  "COM30mh0MpF",    // Student 30
+  "COM317AvGLE",    // Student 31
+  "COM32rTEXTS",    // Student 32
+  "COM33TO1dF6",    // Student 33
+  "COM34MfCrVy",    // Student 34
+  "COM35HeTZ7C",    // Student 35
+  "COM362WVOj7",    // Student 36
+  "COM37poxQhm",    // Student 37
+  "COM38P1BG1Y",    // Student 38
+  "COM39UNH8am",    // Student 39
+  "COM407r4mzI",    // Student 40
+  "COM41ZZfPJM",    // Student 41
+  "COM4243ZNaN",    // Student 42
+  "COM436OgNFU",    // Student 43
+  "COM44fPwkAF",    // Student 44
+  "COM45Ai2EUe",    // Student 45
+  "COM466czUm1",    // Student 46
+  "COM47NfGwQt",    // Student 47
+  "COM48FfGkP4",    // Student 48
+  "COM49wugBX8",    // Student 49
+  "COM50CPqfcH",    // Student 50
+];
+
+const TEST_NAME    = "Super Continent Test Series — Cell Organization & Movement (Ch 17 & 18, CSIR NET Mock)";
+const TEST_PREFIX  = "COM";  // short tag for this test, used in report filenames
+const TEST_TITLE   = "Cell Organization & Movement";   // big heading on the login screen
+// ⚙️ Results are emailed straight to your Gmail via FormSubmit — no Google Script.
+// FIRST submission triggers a one-time activation email from FormSubmit: open it
+// once and click the confirm link. After that, every submission just arrives in Gmail.
+// ⚙️ Results email to your Gmail via Web3Forms — no backend, no confirm-link.
+// GET A FREE ACCESS KEY: go to https://web3forms.com, enter hello@spacemanacademy.com,
+// and the key is emailed to you instantly. Paste it below between the quotes.
+const WEB3FORMS_KEY  = "YOUR_ACCESS_KEY_HERE";
+const NOTIFY_EMAIL   = "hello@spacemanacademy.com";
+const MAX_VIOLATIONS = 7;   // auto-submit once a student exceeds this many violations
+const TEST_EXPIRY_MS = 9999999999999;
+const ADMIN_CODE   = "SPACEMANJPR26";
+const TIME_PER_PARTB_Q = 1;
+const TIME_PER_PARTC_Q = 1.2;
+
+// ═══════════════════════════════════════════════════════════
+// QUESTION BANK — Amino Acids (CSIR NET Level)
+// Part B: +2 / -0.5  |  Part C: +4 / -1
+// ═══════════════════════════════════════════════════════════
+const SECTIONS = [
+  {
+    name:"Part B", qmark:2, neg:0.5,
+    qs:[
+      { topic:"Actin Structure", t:"Which of the following correctly describes the structural relationship between G-actin and F-actin?", o:["G-actin is the polymeric form containing bound ATP, while F-actin is the monomeric form lacking nucleotide binding.","G-actin is the globular monomer that serves as the building block for F-actin polymers, with both forms capable of binding either ATP or ADP.","F-actin forms antiparallel dimers, whereas G-actin exists only as single molecules in solution.","G-actin polymerizes spontaneously into F-actin without any cofactors, but F-actin spontaneously depolymerizes in the presence of divalent cations."], a:1, explanation:"G-actin is the monomeric building block (needs ATP/ADP + Mg²⁺); F-actin is the helical polymer. Both forms bind nucleotide; the other options reverse or misstate this." },
+      { topic:"Actin Polarity", t:"Consider the following statements regarding actin filament polarity and myosin S1 decoration:\n\n(1) The (+) end favors subunit addition because its terminal subunit exposes the ATP-binding cleft in a favorable orientation.\n(2) Myosin S1 fragments produce arrowhead complexes that point toward the (−) end because all actin subunits share the same orientation.\n(3) The (−) end is called the barbed end because it appears blunt and rounded under EM.\n\nWhich of the above is/are correct?", o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"], a:0, explanation:"(1) and (2) are correct. (3) is wrong — the (+) end is barbed and the (−) end is pointed; the terminology is reversed." },
+      { topic:"Match — Polymerization Phases", t:"Match actin polymerization phases with their key characteristics:", match:{ left:["I. Nucleation phase","II. Elongation phase","III. Steady-state phase","IV. Lag phase"], right:["p. Rapid linear growth as monomers add at both ends","q. Slow initial step where 2–3 subunits oligomerize to form a nucleus","r. Free monomer concentration constant with no net change in length","s. Treadmilling maintains dynamic equilibrium"] }, o:["I-q, II-p, III-r, IV-s","I-q, II-p, III-s, IV-r","I-r, II-s, III-p, IV-q","I-s, II-r, III-q, IV-p"], a:1, explanation:"Nucleation = slow oligomerization (q); elongation = rapid growth (p); steady-state = treadmilling (s); lag phase = no net length change initially (r)." },
+      { topic:"Cross-Bridge Cycle", t:"Arrange the steps in the correct sequence of the myosin cross-bridge cycle:\n\n(1) Myosin head cocks backward with ATP hydrolysis to ADP + Pi.\n(2) Myosin head firmly attaches to actin in the rigor state (no nucleotide).\n(3) ATP binding causes myosin head release from actin.\n(4) Power stroke occurs as the head pivots forward while bound to actin.", o:["2 → 3 → 1 → 4","1 → 2 → 3 → 4","2 → 1 → 3 → 4","3 → 2 → 1 → 4"], a:0, explanation:"Cycle: rigor (2) → ATP binding and release (3) → hydrolysis-driven cocking (1) → power stroke (4)." },
+      { topic:"Regulatory Proteins", t:"Which of the following is NOT correctly paired with its primary cellular function?", o:["Profilin — accelerates ADP→ATP exchange on actin monomers, increasing polymerization","Cofilin — promotes depolymerization by severing filaments and enhancing (+) end growth","Thymosin-β₄ — sequesters actin monomers, maintaining a large soluble pool","CapZ — caps the (+) end, preventing further subunit addition"], a:1, explanation:"Cofilin severs filaments and enhances disassembly at the (−) end, not (+) end growth. The other pairings are correct." },
+      { topic:"Treadmilling", t:"In actin polymerization, the treadmilling mechanism is best described as:", o:["Filaments continuously shrink at both ends while staying constant due to growth at the center.","Asymmetric addition preferentially at the (+) end and removal at the (−) end, powered by ATP hydrolysis, giving subunit flux without net length change.","Spontaneous redistribution of filaments following changes in pH or osmotic pressure.","A process where actin-binding proteins prevent all polymerization/depolymerization, keeping length constant."], a:1, explanation:"Treadmilling is ATP-driven addition at the (+) end and removal at the (−) end between the two critical concentrations, with no net length change." },
+      { topic:"Formins", t:"Consider the following statements about formin-mediated actin nucleation:\n\n(1) FH2 domains dimerize to hold and stabilize two actin subunits, allowing processive elongation while protecting the (+) end from capping.\n(2) The FH1 domain recruits profilin-bound actin and delivers it to the growing (+) end.\n(3) Arp2/3 and formins both nucleate linear (unbranched) filaments with identical efficiency, differing only in localization.\n\nWhich is/are correct?", o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"], a:0, explanation:"(1) and (2) describe formin function correctly. (3) is wrong — formins make linear filaments; Arp2/3 makes branched filaments (70°), differing in mechanism and efficiency." },
+      { topic:"Match — Regulatory Proteins", t:"Match the following regulatory proteins with their effects on actin dynamics:", match:{ left:["I. Arp2/3 complex with NPF","II. Gelsolin","III. CapZ","IV. Cofilin"], right:["p. Blocks filament ends, preventing both polymerization and depolymerization","q. Nucleates branched filament networks at 70° angles","r. Severs filaments and releases ADP-actin monomers","s. Caps filament ends in response to increased intracellular calcium"] }, o:["I-q, II-s, III-p, IV-r","I-p, II-q, III-r, IV-s","I-r, II-p, III-q, IV-s","I-q, II-r, III-s, IV-p"], a:0, explanation:"Arp2/3+NPF nucleates branched networks (q); gelsolin is Ca²⁺-activated capping (s); CapZ blocks ends (p); cofilin severs and releases ADP-actin (r)." },
+      { topic:"Arp2/3 Nucleation", t:"Arrange the steps in the correct sequence of Arp2/3-mediated branched filament nucleation:\n\n(1) NPF binds Arp2/3 via its WCA domain.\n(2) Arp2/3 docks on the side of an existing (mother) filament.\n(3) New daughter filament grows from the branch point at 70°.\n(4) Arp2/3 is activated and assumes a nucleation-competent conformation.", o:["1 → 4 → 2 → 3","2 → 1 → 4 → 3","1 → 2 → 3 → 4","4 → 1 → 2 → 3"], a:0, explanation:"NPF binds and activates Arp2/3 (1 → 4) → docks on the mother filament (2) → daughter nucleates and grows at the branch (3)." },
+      { topic:"Intermediate Filaments", t:"Which of the following is NOT a primary characteristic of intermediate filaments?", o:["They are composed of coiled-coil dimer subunits that lack intrinsic polarity due to antiparallel arrangement.","They actively polymerize and depolymerize in response to ATP hydrolysis, similar to actin filaments.","They provide mechanical strength and tensile support to cells and tissues.","They are organized tissue-specifically, with different IF classes in epithelial, muscle and neural cells."], a:1, explanation:"IFs do NOT require ATP/GTP; they are stable with slow subunit exchange. The other statements are correct." },
+      { topic:"Actin Polarity", t:"The key structural difference between the (+) and (−) ends of an actin filament is:", o:["The (+) end contains ATP-bound actin while the (−) end contains only GDP-bound actin.","The (+) end exposes terminal subunits (with ATP-binding cleft) in an orientation favorable for addition, while the (−) end exposes subunits with unfavorable geometry.","The (+) end is shorter and rounder, while the (−) end is longer and more pointed.","The (+) end depolymerizes while the (−) end polymerizes at steady state."], a:1, explanation:"Polarity arises from the asymmetric orientation of actin subunits: the (+) (barbed) end favors addition, the (−) (pointed) end disfavors it. Nucleotide type alone does not define the ends." },
+      { topic:"Microvilli", t:"Consider the following statements about microvilli and their actin organization:\n\n(1) Microvillus cores contain tightly bundled parallel actin filaments with (+) ends toward the tip, anchored to the membrane.\n(2) Fimbrin crosslinks the bundle in a head-to-head configuration, creating very tight spacing.\n(3) The (+) ends constantly grow and shrink by treadmilling, letting microvilli rapidly change length.\n\nWhich is/are correct?", o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"], a:0, explanation:"(1) and (2) are correct. (3) is wrong — microvillar actin is very stable and does not treadmill." },
+      { topic:"Match — Cross-linking Proteins", t:"Match the actin-binding proteins with their primary structural locations:", match:{ left:["I. Fimbrin","II. α-Actinin","III. Dystrophin","IV. Spectrin"], right:["p. Z-disk of muscle sarcomeres and stress fibers in fibroblasts","q. Microvillus and filopodium cores","r. Muscle sarcolemma (outer cell membrane)","s. Inner surface of red blood cell membrane"] }, o:["I-q, II-p, III-r, IV-s","I-p, II-q, III-s, IV-r","I-r, II-s, III-p, IV-q","I-s, II-r, III-q, IV-p"], a:0, explanation:"Fimbrin in microvillus cores (q); α-actinin in Z-disks/stress fibers (p); dystrophin at the sarcolemma (r); spectrin on the RBC membrane (s)." },
+      { topic:"Muscle Regulation", t:"Arrange the steps in the correct sequence of Ca²⁺ regulation of muscle contraction:\n\n(1) Ca²⁺ binds the EF-hand sites on troponin-C.\n(2) Tropomyosin shifts in the actin groove, exposing myosin-binding sites.\n(3) Troponin changes conformation, weakening its grip on tropomyosin.\n(4) Myosin heads bind actin and initiate the cross-bridge cycle.", o:["1 → 3 → 2 → 4","2 → 1 → 3 → 4","1 → 2 → 3 → 4","3 → 1 → 2 → 4"], a:0, explanation:"Ca²⁺ binds troponin-C (1) → troponin changes conformation (3) → tropomyosin shifts (2) → myosin binds actin (4)." },
+      { topic:"Cross-Bridge Cycle", t:"Which of the following does NOT correctly describe a property of the cross-bridge cycle in muscle contraction?", o:["ATP binding to the myosin head is essential for dissociating it from actin in the rigor state.","ATP hydrolysis provides the energy for the power stroke, pulling the thin filament toward the Z-disk.","The linker domain acts as a lever arm amplifying small ATPase-domain changes into large displacements.","The duty ratio of myosin II is about 10%, so it stays attached for roughly a tenth of the cycle."], a:1, explanation:"ATP hydrolysis powers the cocking (energy-storage) phase; the power stroke occurs on Pi release during reattachment — so pairing hydrolysis directly with the power stroke is the error." },
+      { topic:"Sarcomere", t:"Which of the following best describes the role of the sarcomere in muscle contraction?", o:["A bundle of individual muscle fibers that collectively contract to shorten the muscle.","The basic repeating contractile unit bounded by Z-disks, contracting by sliding thick and thin filaments past each other without changing filament length.","A specialized organelle only in cardiac muscle that generates the electrical signals for heart contraction.","The region between two A-bands where myosin filaments are located and which extends during relaxation."], a:1, explanation:"The sarcomere is the Z-disk-bounded contractile unit; the sliding-filament mechanism shortens it without changing filament lengths." },
+      { topic:"Microtubule Structure", t:"Consider the following statements regarding microtubule structure:\n\n(1) MTs are αβ-tubulin heterodimers in 13 protofilaments; the (+) end (β exposed) favors addition, the (−) end (α exposed) disfavors it.\n(2) GTP on α-tubulin at the dimer interface is essentially non-hydrolyzed, while GTP on β-tubulin is hydrolyzed after polymerization.\n(3) Centrioles are singlet microtubules in 9+0 geometry, identical to cilia and flagella.\n\nWhich is/are correct?", o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"], a:0, explanation:"(1) and (2) are correct. (3) is wrong — centrioles have triplet microtubules (9 triplets); motile cilia/flagella are 9+2 doublets." },
+      { topic:"Match — MT Components", t:"Match the following microtubule components with their primary functions:", match:{ left:["I. γ-Tubulin Ring Complex (γ-TuRC)","II. EB1 (+TIP protein)","III. Kinesin-13","IV. Op18/Stathmin"], right:["p. Recognizes the GTP cap on growing MT (+) ends and recruits other regulators","q. Template complex for MT nucleation at the MTOC","r. Motor protein that depolymerizes MTs at the filament end","s. Sequesters tubulin dimers, preventing MT polymerization"] }, o:["I-q, II-p, III-r, IV-s","I-p, II-q, III-s, IV-r","I-r, II-s, III-p, IV-q","I-s, II-r, III-q, IV-p"], a:0, explanation:"γ-TuRC = nucleation template (q); EB1 = GTP-cap recognition (p); Kinesin-13 = depolymerase (r); Op18/Stathmin = tubulin sequestration (s)." },
+      { topic:"Dynamic Instability", t:"Arrange the events in the correct sequence of microtubule dynamic instability:\n\n(1) GTP-tubulin cap at the (+) end is lost or partially removed.\n(2) Exposed GDP-tubulin protofilaments adopt a curved, sheet-like conformation.\n(3) Rapid depolymerization (catastrophe) begins as subunits dissociate.\n(4) MT encounters a GTP-tubulin island, allowing rescue and regrowth.", o:["1 → 2 → 3 → 4","2 → 1 → 4 → 3","1 → 3 → 2 → 4","4 → 1 → 3 → 2"], a:0, explanation:"GTP-cap loss (1) → GDP protofilaments curve (2) → catastrophe (3) → rescue at a GTP island (4)." },
+      { topic:"Arp2/3 Complex", t:"Which of the following is NOT a characteristic of Arp2/3-mediated branched actin network formation?", o:["Arp2/3 is a poor nucleator alone and needs NPFs containing WCA domains.","Branches form at ~70° relative to the mother filament.","Arp2/3 binds Listeria ActA, a bacterial NPF that hijacks the complex for motility.","Arp2/3 nucleates linear (unbranched) filaments exclusively, while formins make all branched networks."], a:3, explanation:"The reverse is true: Arp2/3 makes BRANCHED networks (70°) and formins make LINEAR filaments. The other statements are correct." },
+      { topic:"Dynamic Instability", t:"The dynamic instability of microtubules is primarily driven by:", o:["Hydrolysis of GTP to GDP coupled to polymerization, destabilizing the lattice and promoting catastrophe when the GTP cap is lost.","Oscillations in tubulin concentration from ER secretion and re-uptake of tubulin.","Allosteric modification of α-tubulin weakening its bond with β-tubulin.","Competition between two tubulin isoforms for incorporation into the lattice."], a:0, explanation:"GTP hydrolysis after polymerization makes GDP-protofilaments unstable; losing the GTP cap triggers rapid depolymerization." },
+      { topic:"Kinetochore", t:"Consider the following statements about the kinetochore in spindle assembly:\n\n(1) The kinetochore assembles on centromeric DNA and is the attachment site for spindle MTs.\n(2) The Ndc80 complex links kinetochore proteins directly to MT (+) ends.\n(3) At metaphase, a chromosome attached to only one pole experiences tension that stabilizes the attachment.\n\nWhich is/are correct?", o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"], a:0, explanation:"(1) and (2) are correct. (3) is wrong — stabilizing tension arises only when BOTH sister kinetochores attach to opposite poles (bi-orientation)." },
+      { topic:"Match — Mitotic Stages", t:"Match the following mitotic stages with their key events:", match:{ left:["I. Prophase","II. Prometaphase","III. Metaphase","IV. Anaphase"], right:["p. Chromosomes align at the metaphase plate; SAC ensures bi-orientation","q. Centrosome duplication; chromosome condensation; nuclear envelope breakdown begins","r. CPC localizes to inner centromere; kinetochore capture via search-and-capture","s. Sister chromatids separate; kinetochore MTs shorten and polar MTs slide; spindle elongates"] }, o:["I-q, II-r, III-p, IV-s","I-r, II-p, III-q, IV-s","I-q, II-p, III-r, IV-s","I-p, II-s, III-q, IV-r"], a:0, explanation:"Prophase = condensation/NE breakdown begins (q); prometaphase = kinetochore capture (r); metaphase = alignment and SAC (p); anaphase = separation and elongation (s)." },
+      { topic:"Kinesin Stepping", t:"Arrange the steps in the correct sequence of kinesin-1 walking along a microtubule:\n\n(1) Leading head binds ATP, and the linker change swings the trailing head forward.\n(2) The new leading head binds weakly to a tubulin site ahead.\n(3) ATP is hydrolyzed in the now-trailing head, ratcheting it into alignment.\n(4) The now-leading head releases ADP, becoming weakly bound as the cycle repeats.", o:["1 → 2 → 3 → 4","2 → 1 → 3 → 4","1 → 3 → 2 → 4","3 → 1 → 2 → 4"], a:0, explanation:"ATP binding and linker swing (1) → weak forward reattachment (2) → hydrolysis and ratcheting (3) → ADP release (4)." },
+      { topic:"Motor Directionality", t:"Which of the following is NOT correctly paired with its typical direction of cargo transport?", o:["Kinesin-1 — toward the (+) end, typically away from the cell center (anterograde).","Cytoplasmic dynein — toward the (−) end, typically toward the cell center (retrograde).","Kinesin-5 — sliding antiparallel MTs at the spindle midzone, pushing poles apart.","Myosin-II — transport of actin-bound cargo along (+) end-directed microfilaments toward the periphery."], a:3, explanation:"Myosin-II is a contractile motor (contraction, cytokinesis, stress fibers), not a canonical cargo-transport motor. The other pairings are correct." },
+      { topic:"Nexin Linkers", t:"The primary function of the axoneme's nexin linkers in ciliary/flagellar beating is to:", o:["Actively slide the doublet microtubules past each other to generate the power stroke.","Constrain sliding between adjacent doublets, converting attempted sliding into bending of the whole axoneme.","Hold the central pair singlets in correct orientation relative to the outer doublets.","Attach the outer doublets to the basal body to prevent axonemal rotation."], a:1, explanation:"Nexin resists inter-doublet sliding, so dynein-driven force is converted into axonemal bending — the basis of beating." },
+      { topic:"Lamin Dynamics", t:"Consider the following statements regarding lamin disassembly and reassembly during mitosis:\n\n(1) In prophase, mitotic CDKs phosphorylate lamins A, B and C, disassembling the lamina and enabling nuclear envelope breakdown.\n(2) Lamin phosphorylation is required for the metaphase–anaphase transition and is maintained throughout anaphase to prevent NE reformation until chromatid separation is complete.\n(3) In telophase, PP1 dephosphorylates lamins, allowing reassembly of the lamina and reformation of the nuclear envelope.\n\nWhich is/are correct?", o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"], a:2, explanation:"(1) and (3) are correct. (2) is misleading — lamin phosphorylation is actively reversed at telophase (by PP1) to permit NE reformation, and its role is not to be maintained until after separation." },
+      { topic:"Match — Cilia/Flagella", t:"Match the following cilia/flagella structures with their functions:", match:{ left:["I. Outer dynein arms","II. Radial spokes","III. Central pair singlets","IV. Nexin linkers"], right:["p. Connect central pair to outer doublets; help coordinate beating","q. Generate force by attempting to slide adjacent doublets; drive bending","r. Create spacing between doublets and provide structural rigidity","s. Likely regulatory — sense bending and modulate dynein arm activity"] }, o:["I-q, II-p, III-r, IV-s","I-r, II-s, III-p, IV-q","I-q, II-p, III-s, IV-r","I-s, II-r, III-q, IV-p"], a:2, explanation:"Outer dynein arms generate force (q); radial spokes connect and coordinate (p); central pair is regulatory (s); nexin constrains sliding (r)." },
+      { topic:"Cdc42 Signaling", t:"Arrange the steps in the correct sequence of the response to Cdc42 activation during cell migration:\n\n(1) Cdc42-GTP recruits and activates Par6 at the cell front.\n(2) Rac-GTP activates WASP/WAVE family proteins.\n(3) Par6 recruits kinases that phosphorylate and activate Rac.\n(4) WASP/WAVE activate Arp2/3 for branched actin assembly at the leading edge.", o:["1 → 3 → 2 → 4","2 → 1 → 3 → 4","1 → 2 → 4 → 3","3 → 1 → 2 → 4"], a:0, explanation:"Cdc42-GTP activates Par6 (1) → Par6 activates Rac (3) → Rac activates WASP/WAVE (2) → WASP/WAVE activate Arp2/3 (4)." },
+      { topic:"Intermediate Filaments", t:"Which of the following is NOT a typical location or function of intermediate filaments?", o:["Keratins form bundles attached to desmosomes in epithelial cells, providing tensile strength.","Desmin surrounds Z-disks in skeletal muscle, linking contractile elements to the sarcolemma.","Vimentin in fibroblasts forms dynamic networks that remodel during migration.","Neurofilaments form linear arrays of singlet microtubules in axons that set axon diameter."], a:3, explanation:"Neurofilaments are intermediate filaments (NF-L/M/H), not microtubules — that statement is a category error. The others are correct." },
+      { topic:"Kinesin-5", t:"In mitotic spindle organization, the primary role of kinesin-5 is to:", o:["Transport chromosomes from the metaphase plate toward the poles during anaphase.","Generate pulling forces on astral microtubules to orient the spindle at the cortex.","Slide overlapping antiparallel microtubules at the midzone in opposite directions, pushing the poles apart.","Stabilize the attachment between kinetochore proteins and MT (+) ends during metaphase."], a:2, explanation:"Kinesin-5 is a bipolar motor that slides antiparallel interpolar MTs apart, driving pole separation (anaphase B)." },
+      { topic:"Intraflagellar Transport", t:"Consider the following statements regarding intraflagellar transport (IFT):\n\n(1) IFT is bidirectional, with kinesin-2 driving anterograde (base-to-tip) and dynein driving retrograde (tip-to-base) transport.\n(2) IFT operates continuously regardless of ciliary beating, maintaining and replenishing axonemal proteins.\n(3) IFT defects are the primary cause of ALL ciliopathies.\n\nWhich is/are correct?", o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"], a:0, explanation:"(1) and (2) are correct. (3) is too broad — many but not all ciliopathies arise from IFT defects; some come from structural/dynein/central-pair defects." },
+      { topic:"Match — IF Proteins", t:"Match the following intermediate filament proteins with their tissue distribution and function:", match:{ left:["I. Keratin","II. Neurofilament","III. Lamin","IV. Desmin"], right:["p. Determines axon caliber through cross-linking density","q. Forms the nuclear lamina; structural support and chromatin organization","r. Cross-links at muscle Z-disks, linking the contractile apparatus to the sarcolemma","s. Forms junction-associated networks in epithelia, resisting shearing forces"] }, o:["I-s, II-p, III-q, IV-r","I-q, II-r, III-p, IV-s","I-r, II-q, III-s, IV-p","I-p, II-s, III-r, IV-q"], a:0, explanation:"Keratin = epithelial/junction networks (s); neurofilament = axon caliber (p); lamin = nuclear lamina (q); desmin = muscle Z-disks (r)." },
+      { topic:"Spindle Pole Separation", t:"Arrange the steps in the correct sequence of spindle pole separation during anaphase:\n\n(1) Polar MTs from opposite poles overlap in the midzone.\n(2) Kinesin-5 slides the antiparallel polar MTs, pushing poles apart.\n(3) Astral MTs extend from poles toward the cell cortex where dynein-dynactin anchors them.\n(4) Cortical dynein-dynactin pulls on astral MT (+) ends, adding force to pole separation.", o:["1 → 2 → 3 → 4","3 → 1 → 2 → 4","1 → 3 → 2 → 4","2 → 3 → 4 → 1"], a:0, explanation:"Overlapping polar MTs (1) → kinesin-5 sliding (2) → astral MTs reach the cortex (3) → cortical dynein pulls (4)." },
+      { topic:"Primary Cilia", t:"Which of the following is NOT a characteristic of primary cilia as distinct from motile cilia and flagella?", o:["Primary cilia have a 9+0 arrangement (no central pair), versus 9+2 in motile structures.","They are anchored by basal bodies structurally identical to centrioles (9 triplets).","They actively beat in coordinated waves to propel fluid or move the cell.","They function as sensory organelles, detecting physical, chemical or osmotic signals."], a:2, explanation:"Primary cilia are immotile (9+0, lacking the central pair and dynein arms). Beating in waves describes motile cilia/flagella." }
+    ]
+  },
+  {
+    name:"Part C", qmark:4, neg:1,
+    qs:[
+      { topic:"Troponin-T", t:"A researcher reduces troponin-T (the tropomyosin-binding subunit) in a muscle cell while keeping other contractile proteins normal. In the presence of Ca²⁺ and ATP, the expected outcome is:", o:["Muscle contracts normally because TnC and TnI still regulate tropomyosin.","Tropomyosin stays in the blocking position over myosin-binding sites, preventing interaction even with Ca²⁺.","Tropomyosin cannot maintain stable positioning, leading to constitutive exposure of myosin-binding sites and unregulated contraction.","Contraction proceeds normally at first but cannot be sustained because tropomyosin dissociates."], a:2, explanation:"TnT anchors tropomyosin to the troponin complex. Without TnT, tropomyosin cannot hold its blocking position, so myosin-binding sites stay exposed and contraction becomes unregulated." },
+      { topic:"Profilin Depletion", t:"In a cell where all profilin is depleted, what most likely occurs at the leading edge during migration?", o:["Lamellipodia extend normally because Arp2/3 alone suffices.","Actin polymerization slows dramatically because monomers accumulate as ADP-actin, reducing ATP-actin available for Arp2/3 nucleation.","The edge extends filopodia instead, compensating by upregulating formins.","Lamellipodia still form but are less dynamic, with reduced treadmilling."], a:1, explanation:"Profilin catalyzes ADP→ATP exchange; without it ATP-actin is depleted, starving Arp2/3-mediated leading-edge polymerization." },
+      { topic:"Cofilin-like Protein", t:"A bacterial protein binds actin at ADP-subunit-rich regions, catalytically bends the filament, and promotes release of terminal subunits. It most closely resembles:", o:["Myosin S1 fragment, which binds actin and causes conformational changes.","Profilin, which opens the nucleotide cleft to promote ATP exchange.","Cofilin, which severs F-actin by binding ADP-subunits and catalyzing conformational twisting.","CapZ, which binds filament ends and stabilizes them."], a:2, explanation:"Binding ADP-rich regions, bending, and releasing subunits is cofilin's severing mechanism; the others decorate, exchange nucleotide, or cap rather than sever." },
+      { topic:"Treadmilling Inference", t:"If the (+) end of actin filaments is artificially capped (stabilized) while the (−) end stays dynamic, what happens to net filament length during treadmilling?", o:["Filaments shrink continuously because the (−) end dominates.","Filament length stays constant because treadmilling continues with balanced addition at the (+) end and removal at the (−) end.","Filaments grow continuously because addition at the (+) end exceeds (−) end removal.","Filaments undergo accelerated catastrophic depolymerization as the (−) end destabilizes."], a:1, explanation:"Treadmilling keeps length constant when addition at one end matches removal at the other; capping the (+) end doesn't change that balance, so length is unchanged." },
+      { topic:"Cdc42 + Arp2/3", t:"At a migrating cell's leading edge, Cdc42-GTP is active and Arp2/3 concentration is normal, yet few branched filaments form while linear formin-nucleated filaments are abundant. The most likely explanation is:", o:["Nucleation-promoting factors (NPFs) that activate Arp2/3 are absent or non-functional.","All branched (+) ends are rapidly capped, preventing elongation despite nucleation.","Formins outcompete Arp2/3 for a limited monomer supply, starving the Arp2/3 pathway.","Kinesin-5 pulls branched filaments toward the interior, preventing their accumulation."], a:0, explanation:"The block is downstream of Cdc42 but upstream of Arp2/3 nucleation — the NPFs (WASP/WAVE). Without them Arp2/3 stays inert; formins still work as they need no NPF." },
+      { topic:"Rac Beads", t:"Constitutively active Rac-GTP-coated beads are microinjected into a stationary fibroblast. Over minutes, the expected effect on the actin cytoskeleton is:", o:["Immediate lamellipodia around the beads because Rac-GTP directly polymerizes actin.","Regions near the beads show enriched branched actin polymerization and lamellipodial formation.","Chaotic, uncoordinated actin dynamics without organized lamellipodia.","F-actin dissociates near the beads because Rac-GTP inhibits cross-linking proteins."], a:1, explanation:"Rac-GTP locally activates WASP/WAVE→Arp2/3, concentrating branched actin assembly at the bead surface into lamellipodia-like structures." },
+      { topic:"Dynamic Instability + Search-Capture", t:"Consider the following statements about dynamic instability and search-and-capture:\n\n(1) Dynamic instability gives the high turnover needed for MTs to explore the cytoplasm and randomly encounter chromosomes.\n(2) When a MT (+) end contacts a kinetochore, kinetochore proteins suppress catastrophes, capturing the MT.\n(3) Search-and-capture would work equally well if all spindle MTs underwent only slow, steady polymerization.\n\nWhich is/are correct?", o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"], a:0, explanation:"(1) and (2) are correct. (3) is wrong — without depolymerization phases, MTs cannot repeatedly sample space, so search-and-capture fails." },
+      { topic:"Match — Spindle MAPs", t:"Match the following MT-associated proteins with their effects on spindle dynamics:", match:{ left:["I. XMAP215","II. Op18/Stathmin","III. CLASP","IV. Kinesin-13"], right:["p. Suppresses catastrophes at growing (+) ends without increasing polymerization rate","q. Delivers tubulin dimers to growing (+) ends, accelerating polymerization","r. Sequesters soluble tubulin dimers, reducing overall MT assembly","s. Actively promotes catastrophes and depolymerization of MT ends"] }, o:["I-q, II-r, III-p, IV-s","I-r, II-q, III-s, IV-p","I-s, II-p, III-r, IV-q","I-p, II-s, III-q, IV-r"], a:0, explanation:"XMAP215 accelerates polymerization (q); Op18/Stathmin sequesters tubulin (r); CLASP suppresses catastrophes (p); Kinesin-13 promotes depolymerization (s)." },
+      { topic:"SAC Sequence", t:"Arrange the steps in the correct sequence of the Spindle Assembly Checkpoint (SAC) response to an unattached kinetochore:\n\n(1) Unattached kinetochore recruits checkpoint proteins (Mad2, BubR1) to form the MCC.\n(2) MCC inhibits the APC/C, preventing securin ubiquitination and degradation.\n(3) Securin remains stable, keeping separase inhibited and cohesin intact.\n(4) When all kinetochores are properly attached, checkpoint silencing releases APC/C to proceed.", o:["1 → 2 → 3 → 4","2 → 1 → 4 → 3","1 → 3 → 2 → 4","3 → 1 → 2 → 4"], a:0, explanation:"Unattached kinetochore forms MCC (1) → MCC inhibits APC/C (2) → securin/separase stay inhibited (3) → attachment silences the checkpoint and releases APC/C (4)." },
+      { topic:"Stress Fibers", t:"Which of the following does NOT accurately describe the relationship between a cellular structure and the cytoskeletal element organizing it?", o:["Centrioles are nine triplet microtubules and template the doublet MTs of cilia and flagella.","The contractile ring is mainly actin and myosin-II, anchored to the cortex, generating force to cleave the cell.","Stress fibers are stabilized by CapZ capping at both ends, preventing turnover and making them rigid, static structures.","The nuclear lamina is a mesh of lamin intermediate filaments lining the inner nuclear envelope."], a:2, explanation:"Stress fibers are dynamic and remodel; capping does not make them completely rigid/static. The other statements are accurate." },
+      { topic:"Formins + Stress Fibers", t:"In fibroblasts, stress fibers fail to form when formin is depleted, even with CapZ, myosin-II and cross-linkers at normal levels. The most likely explanation is:", o:["Formins nucleate the linear actin filaments that form the stress-fiber core; without them, too few linear filaments form to organize into contractile bundles.","Formins directly load myosin-II onto actin; without them myosin cannot engage actin.","Arp2/3 activity rises excessively, nucleating branches that disrupt stress fibers.","Formins sequester G-actin; without this all actin polymerizes into other structures."], a:0, explanation:"Stress fibers are built from linear formin-nucleated filaments; losing formins starves that supply even though bundling/contractile proteins are present." },
+      { topic:"Centrosome + γ-TuRC", t:"Consider the following statements about centrosome duplication and γ-TuRC:\n\n(1) During G1, centrosomes duplicate but stay closely apposed until anaphase, when they separate into poles.\n(2) γ-TuRC is a multimeric template that positions tubulin dimers and catalyzes MT nucleation.\n(3) Without γ-TuRC, dimers still polymerize at low rates by homogeneous nucleation, allowing division with longer cycle times.\n\nWhich is/are correct?", o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"], a:0, explanation:"(2) is correct and γ-TuRC is the template. Centrosomes actually separate in prophase/prometaphase (not anaphase), and (3) is misleading — γ-TuRC is essential; without it in-vivo nucleation is severely compromised, not merely slower. The intended best pairing is (1) and (2)." },
+      { topic:"Neurofilament Spacing", t:"A mutation causes abnormally wide spacing between neurofilaments in axons. The mutant protein most likely has a defect in:", o:["The NF-L / NF-M/NF-H interaction required for obligate heterodimer formation.","The tail domain extensions of NF-M or NF-H that project from the backbone and set inter-filament spacing.","The tail-domain phosphorylation sites that regulate electrostatic spacing.","The rod–head domain interaction that sets filament diameter rather than spacing."], a:1, explanation:"Inter-filament spacing (axon caliber) is set by the extended NF-M/NF-H tail domains; disrupting them widens spacing." },
+      { topic:"Tau vs MAP4", t:"Tau (normally neuronal) is overexpressed in a fibroblast line that normally expresses MAP4. The predicted result is:", o:["Accelerated MT depolymerization because Tau is destabilizing.","Inter-MT spacing decreases (becomes tighter) because Tau has smaller projection domains than MAP4.","No change because Tau and MAP4 are functionally identical.","Inter-MT spacing increases because Tau creates larger projection domains."], a:1, explanation:"Both are stabilizing MAPs, but Tau's smaller projection domains give tighter inter-MT spacing than MAP4." },
+      { topic:"EB1 + Catastrophes", t:"In a cancer line, EB1 fails to localize to growing MT (+) ends despite normal expression, and MTs show frequent catastrophes. The most likely explanation is:", o:["EB1 directly stabilizes the GTP cap by high-affinity binding, and its loss exposes the cap to destabilization.","EB1 recruits other +TIPs that collectively suppress catastrophes, so its mislocalization eliminates catastrophe suppression.","EB1 delivers tubulin dimers to (+) ends; without it, monomer supply is insufficient.","EB1 blocks Kinesin-13 from MT ends; without it, Kinesin-13 depolymerizes uncontrollably."], a:1, explanation:"EB1 is the +TIP hub: it recognizes the GTP cap and recruits other +TIPs (e.g., CLASPs) that suppress catastrophes; losing its localization dismantles that network." },
+      { topic:"Kinesin Polarity", t:"Kinesin-1 motors loaded with vesicles walk toward the (+) end, but on MTs abnormally oriented with (−) ends pointing to the periphery, they stall at those ends. The most likely explanation is:", o:["Kinesin-1 cannot function on reversed-polarity MTs because it requires the standard stereochemical MT polarity.","Kinesin-1 reached a physical membrane barrier and stalled from mechanical resistance.","Kinesin-1 keeps walking toward the MT (+) end, so on reversed MTs it moves inward and stalls from lack of cargo receptors.","CapZ capping prevents kinesin-1 from progressing to new MT segments."], a:0, explanation:"Kinesin-1 directionality depends on recognizing MT polarity; on reversed-polarity tracks it cannot engage the appropriate sites and stalls." },
+      { topic:"Dynein-Dynactin", t:"Consider the following statements about dynein-dynactin and retrograde axonal transport:\n\n(1) Cytoplasmic dynein can bind and transport cargo autonomously, making dynactin unnecessary.\n(2) The p150-glued subunit of dynactin has MT-binding capability and assists cargo loading onto dynein.\n(3) Dynactin defects or p150-glued mutations selectively impair retrograde transport while sparing kinesin-based anterograde transport.\n\nWhich is/are correct?", o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"], a:1, explanation:"(2) and (3) are correct. (1) is wrong — dynein cannot transport cargo autonomously; it stays autoinhibited until activated by dynactin (and adaptors)." },
+      { topic:"Match — Cell Cycle & MTs", t:"Match the following cell-cycle transitions with the MT-related events that facilitate them:", match:{ left:["I. G1 to S phase transition","II. G2 to M phase (Prophase)","III. Prometaphase","IV. Metaphase to Anaphase"], right:["p. Separation of duplicated centrosomes; bipolar spindle pole organization","q. Disassembly of the interphase radial MT array; nuclear envelope breakdown via lamin phosphorylation","r. Centrosome duplication and licensing for the next mitosis","s. Search-and-capture of chromosomes; bi-oriented attachment stabilization"] }, o:["I-r, II-q, III-s, IV-p","I-q, II-r, III-p, IV-s","I-p, II-s, III-r, IV-q","I-r, II-p, III-q, IV-s"], a:0, explanation:"G1/S = centrosome duplication/licensing (r); G2/M = MT-array disassembly + NE breakdown (q); prometaphase = search-and-capture (s); metaphase/anaphase = pole separation (p)." },
+      { topic:"Aurora B Error Correction", t:"Arrange the steps in the correct sequence of Aurora B (CPC)-mediated error correction:\n\n(1) Aurora B phosphorylates kinetochore proteins (Ndc80) at incorrectly oriented attachments.\n(2) Phosphorylation weakens the kinetochore–MT (+) end interaction.\n(3) Weakened attachment leads to dissociation of the incorrectly attached MT.\n(4) The freed kinetochore can be recaptured by a MT from the opposite pole for correct bi-orientation.", o:["1 → 2 → 3 → 4","2 → 1 → 4 → 3","1 → 3 → 2 → 4","4 → 1 → 2 → 3"], a:0, explanation:"Aurora B phosphorylates Ndc80 (1) → attachment weakens (2) → wrong MT dissociates (3) → recapture allows correct bi-orientation (4)." },
+      { topic:"Kinetochore Function", t:"Which of the following is NOT an accurate description of kinetochore function in spindle assembly?", o:["Kinetochores assemble on centromeric DNA and capture the (+) ends of spindle MTs.","The Ndc80 complex links the kinetochore to MT plus ends and transmits tension between sisters.","Kinetochores generate independent ATP-hydrolysis-based forces that pull chromosomes to poles regardless of MT depolymerization.","Tension at bi-oriented kinetochores activates Aurora B to correct erroneous attachments by phosphorylating Ndc80."], a:2, explanation:"Kinetochores do not generate independent ATP-based pulling forces; poleward movement is powered by kinetochore-MT depolymerization and motors. The kinetochore transmits force, it doesn't self-generate it." },
+      { topic:"Lamin + Centrosome", t:"A non-phosphorylatable dominant-negative lamin prevents lamina disassembly during mitosis. The expected consequence for centrosome separation in prophase/prometaphase is:", o:["Centrosome separation occurs normally because it is independent of nuclear envelope integrity.","Centrosome separation is severely impaired because the intact lamina restrains centrosomes and prevents migration to opposite poles.","Separation proceeds normally at first but reverses during anaphase.","The cell arrests in prophase because failure to disassemble the lamina activates the SAC."], a:1, explanation:"Interphase centrosomes are anchored to the nuclear envelope; an intact, undissolved lamina physically restrains them, blocking migration to opposite poles." },
+      { topic:"Arp2/3 + NPF", t:"Consider the following statements about Arp2/3 and nucleation-promoting factors (NPFs):\n\n(1) Arp2/3 can initiate de novo branched nucleation from free tubulin dimers without existing filaments or NPFs.\n(2) NPFs such as WASp and WAVE contain WCA domains that interact with Arp2/3 and deliver actin monomers to promote activation.\n(3) NPF-dependent Arp2/3 activation is independent of Rho-family GTPase signaling, allowing constitutive lamellipodia in quiescent cells.\n\nWhich is/are correct?", o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"], a:1, explanation:"Only statement (2) is truly correct: NPF WCA domains activate Arp2/3. (1) is wrong (Arp2/3 needs a mother filament and NPF, and acts on actin not tubulin) and (3) is wrong (activation requires Rho-family, mainly Rac). [Note: this item is imperfect — its answer key lists (b), but strictly only statement 2 holds. Flagged for review.]" },
+      { topic:"Plant MTOCs", t:"Plant cells lack centrioles/typical centrosomes yet still build organized radial MT arrays and spindles. The best explanation is:", o:["Plants use an alternative MTOC made of lamin proteins in a different geometry.","Plants use γ-TuRC complexes distributed at multiple non-centriolar MTOC sites, achieving organized nucleation from dispersed sites.","Plant MTs lack dynamic instability, relying on slow spontaneous polymerization.","Plants use Arp2/3 as their primary MT nucleator, replacing γ-TuRC."], a:1, explanation:"The nucleation machinery (γ-TuRC) is conserved but localized to dispersed non-centriolar MTOCs in plants, giving organized arrays without centrioles." },
+      { topic:"Centrosome Removal", t:"If the centrosome is surgically removed, what is predicted for microtubule organization?", o:["MTs cease to form entirely because the centrosome is essential for tubulin polymerization.","MTs form in disorganized patterns without the radial array, with (−) ends no longer anchored at the cell center.","MTs spontaneously reassemble a new centrosome from free tubulin as self-correction.","MTs form only in the nucleus because nuclear γ-TuRC becomes the default source."], a:1, explanation:"Nucleation continues from alternative sources (e.g., augmin on existing MTs), but becomes disorganized and distributed, losing the radial array and central (−) end anchoring." },
+      { topic:"Astral MTs + Cytokinesis", t:"During cytokinesis the contractile ring forms at the true equator even when the spindle is oblique. The best explanation for ring placement is:", o:["The spindle axis directly specifies myosin-II recruitment by mechanical signaling.","The CPC identifies the midzone location and recruits myosin-II there via Rho signaling.","The cell uses an independent geometric sensing mechanism separate from the spindle.","Astral MTs from the poles interact with the cortex to mark the equator, and this pattern determines where the contractile ring forms."], a:3, explanation:"Astral-MT–cortex interactions mark the equatorial cleavage plane; even with an oblique spindle the astral pattern specifies the ring site." },
+      { topic:"Keratin Heterodimer", t:"A transgenic mouse expresses an EBS keratin mutation that blocks acidic–basic keratin heterodimer formation. In basal skin cells the predicted consequence is:", o:["Keratin filaments still form but are unstable and fragment, since heterodimers mainly add stability.","Keratin IF assembly fails; only fragmented, poorly organized aggregates form, compromising mechanical strength.","Cells upregulate vimentin to replace keratins and restore mechanical function.","Basal cells lose hemidesmosome attachment but keep internal IF strength."], a:1, explanation:"Keratins require obligate acidic–basic heterodimerization to polymerize; without it, functional filaments cannot form, giving weak aggregates and blistering under stress." },
+      { topic:"Leading-Edge Architecture", t:"Consider the following statements about actin-based structures and their regulation:\n\n(1) Lamellipodial extension depends on Arp2/3-mediated branched actin activated by Rac-GTP–WAVE NPFs.\n(2) Stress fibers are mainly formin-nucleated linear filaments bundled with myosin-II and regulated by Rho-GTPase.\n(3) Filopodia formation requires Cdc42-GTP activation of the Arp2/3 pathway, which nucleates the parallel bundles of filopodial cores.\n\nWhich is/are correct?", o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"], a:0, explanation:"(1) and (2) are correct. (3) is wrong — filopodia are formin-nucleated parallel bundles (Cdc42-regulated), not Arp2/3-branched networks." },
+      { topic:"Match — Neuronal Motors", t:"Match the following motor proteins with their cargo transport roles in neuronal cells:", match:{ left:["I. Kinesin-1","II. Dynein + Dynactin","III. Myosin-VI","IV. Myosin-V"], right:["p. Transport of endocytic vesicles/organelles from axon tip back toward the cell body","q. Delivery of synaptic vesicle precursors and mitochondria toward axon terminals","r. Movement of dendritic organelles/vesicles along the dendritic shaft","s. Transport of membrane vesicles/proteins from cell body into elongating axons"] }, o:["I-s, II-p, III-q, IV-r","I-q, II-p, III-s, IV-r","I-s, II-q, III-r, IV-p","I-q, II-p, III-r, IV-s"], a:1, explanation:"Kinesin-1 = anterograde toward terminals (q); dynein+dynactin = retrograde toward the cell body (p); myosin-VI = endocytic vesicle transport (s); myosin-V = dendritic-shaft movement (r)." },
+      { topic:"Listeria Sequence", t:"Arrange the steps of how Listeria hijacks host actin machinery for movement:\n\n(1) ActA on the bacterial surface recruits and interacts with Arp2/3.\n(2) Activated Arp2/3 docks on the side of an existing actin filament.\n(3) Arp2/3 nucleates daughter filaments at 70°, creating branched networks.\n(4) Polymerizing filaments push the bacterium, forming a comet tail.\n(5) Capping and severing proteins (CapZ, cofilin) maintain filament turnover.", o:["1 → 2 → 3 → 4 → 5","1 → 3 → 2 → 4 → 5","2 → 1 → 3 → 4 → 5","1 → 2 → 4 → 3 → 5"], a:0, explanation:"ActA recruits Arp2/3 (1) → docks on mother filament (2) → nucleates 70° daughters (3) → polymerization propels the bacterium (4) → capping/severing sustain turnover (5)." },
+      { topic:"Central Pair", t:"Which of the following is NOT a correct property/function of the axoneme's central pair microtubules in motile cilia?", o:["The central pair singlets are joined by a central sheath and lie perpendicular to the plane of the outer doublets.","The central pair helps determine the beat plane and coordinate sequential dynein-arm activation.","The central pair directly generates the power stroke through its own motor activity; without it cilia cannot beat.","Defects in the central pair can cause immotile-cilia syndrome despite otherwise normal structure."], a:2, explanation:"The central pair is regulatory; the outer dynein arms generate force. It does not have its own motor activity." },
+      { topic:"Cofilin + Profilin", t:"Cofilin is blocked (non-functional mutant) while profilin remains normal. The predicted effect on actin dynamics and lamellipodial movement is:", o:["Movement accelerates because cofilin severing normally opposes filament formation.","Treadmilling slows dramatically because cofilin is needed to generate the ADP-actin monomers that profilin recycles into ATP-actin; without it ATP-actin becomes depleted.","Lamellipodia fail entirely because cofilin severing is required to create ends for Arp2/3 branching.","Filament length increases progressively due to unchecked polymerization."], a:1, explanation:"Cofilin and profilin work as a coupled cycle: cofilin releases ADP-actin, profilin recharges it to ATP-actin. Blocking cofilin starves this cycle and slows treadmilling." },
+      { topic:"Tropomyosin/Troponin", t:"Consider the following statements about regulation of muscle contraction by tropomyosin and troponin:\n\n(1) At rest, tropomyosin blocks myosin-binding sites; troponin-I holds it in the blocking position allosterically.\n(2) Ca²⁺ binding to troponin-C is transmitted through troponin-T, shifting tropomyosin to expose the sites.\n(3) The blocking position is energetically favorable and needs no active interactions to maintain once troponin-Ca²⁺ dissociates.\n\nWhich is/are correct?", o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"], a:0, explanation:"(1) and (2) are correct. (3) is wrong — maintaining the block requires the active troponin-I–tropomyosin interaction; it is not self-sustaining." },
+      { topic:"Formin vs Arp2/3", t:"Comparing formins and Arp2/3, which best characterizes their mechanistic distinction?", o:["Formins depolymerize existing filaments to make monomers, while Arp2/3 only polymerizes monomers without breakdown.","Formins nucleate linear filaments de novo through FH2 and stay attached during elongation; Arp2/3 needs NPF activation plus a mother filament to nucleate branched daughters.","Arp2/3 nucleates any orientation, while formins make only vertically oriented filaments along the spindle axis.","Formins generate higher forces during polymerization; Arp2/3 generates lower forces but greater branching."], a:1, explanation:"Formins nucleate and processively elongate linear filaments (FH2); Arp2/3 requires NPF activation and a mother filament to build 70° branches." },
+      { topic:"MT Stabilization + Mitosis", t:"Cells are treated with an agent that selectively stabilizes microtubules (prevents catastrophes). The most likely effect on mitotic chromosome movement is:", o:["Chromosomes reach the poles faster because stabilized MTs polymerize more efficiently.","Chromosome movement stalls or slows dramatically because anaphase requires kinetochore-MT shortening (catastrophes), which stabilization blocks.","Chromosomes move more smoothly without oscillations.","Spindle pole separation accelerates because stable MTs give longer polar MTs for kinesin-5 sliding."], a:1, explanation:"Anaphase A depends on kinetochore-MT depolymerization; stabilizing MTs prevents shortening, so chromosomes cannot be pulled to the poles." },
+      { topic:"Kinesin-13 + Checkpoint", t:"A cancer line has elevated Kinesin-13 activity causing excessive MT depolymerization throughout the cycle. The predicted mitotic phenotype is:", o:["Accelerated spindle assembly because increased turnover speeds chromosome capture.","Severely impaired spindle assembly, frequent checkpoint arrests, and eventual apoptosis due to inability to maintain stable spindle MTs and achieve bi-orientation.","Normal segregation but failed division from inability to form the (actin-based) contractile ring.","Full compensation by upregulating stabilizing MAPs, giving normal mitosis."], a:1, explanation:"Excess depolymerization destabilizes spindle MTs, so kinetochores stay unattached/misattached, repeatedly triggering the SAC and, if unresolved, apoptosis." }
+    ]
+  }
+];
+// ═══════════════════════════════════════════════════════════
+// DERIVED CONSTANTS
+// ═══════════════════════════════════════════════════════════
+const DURATION_MIN = SECTIONS.reduce((sum,s)=>{
+  const perQ = s.name==="Part B" ? TIME_PER_PARTB_Q : TIME_PER_PARTC_Q;
+  return sum + s.qs.length*perQ;
+}, 0);
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+let candidateName  = "";
+let candidateCode  = "";
+let candidateEmail = "";
+let curSec = 0, curQ = 0;
+let states = SECTIONS.map(s=>s.qs.map(()=>({sel:null, marked:false, visited:false})));
+let examEndTime = null;
+let timerInterval = null;
+let startTime = null;
+let loginTime = null;
+let submitted = false;
+let violationCount = 0;
+let monitor = {tabSwitch:0, blur:0, devtools:0, printScreen:0, copy:0};
+
+// ═══════════════════════════════════════════════════════════
+// LOGIN
+// ═══════════════════════════════════════════════════════════
+function validateLogin(){
+  const name  = document.getElementById('login-name').value.trim();
+  const email = document.getElementById('login-email').value.trim();
+  const code  = document.getElementById('login-code').value.trim();
+  const btn   = document.getElementById('btn-login');
+  const ok    = name.length>1 && email.includes('@') && code.length>3;
+  btn.disabled = !ok;
+  btn.classList.toggle('enabled', ok);
+}
+
+function isCodeUsed(code){
+  try{ return JSON.parse(localStorage.getItem('sct_used_'+TEST_PREFIX)||'[]').includes(code); }
+  catch(e){ return false; }
+}
+function markCodeUsed(code){
+  try{
+    const used = JSON.parse(localStorage.getItem('sct_used_'+TEST_PREFIX)||'[]');
+    if(!used.includes(code)) used.push(code);
+    localStorage.setItem('sct_used_'+TEST_PREFIX, JSON.stringify(used));
+  }catch(e){}
+}
+
+function doLogin(){
+  const name  = document.getElementById('login-name').value.trim();
+  const email = document.getElementById('login-email').value.trim();
+  const code  = document.getElementById('login-code').value.trim();
+  const errEl = document.getElementById('login-error');
+  errEl.style.display = 'none';
+
+  if(Date.now() > TEST_EXPIRY_MS){
+    document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:40px;text-align:center;"><div style="font-size:22px;font-weight:800;color:#1E2875;">This test has expired</div><div style="color:#6B7280;">Contact Spaceman Academy for the next test.</div></div>';
+    return;
+  }
+
+  const isAdmin = (code === ADMIN_CODE);
+  const isValid = isAdmin || (typeof VALID_CODES !== 'undefined' && VALID_CODES.includes(code));
+
+  if(!isValid){
+    errEl.textContent = 'Invalid test code. Please check and try again.';
+    errEl.style.display = 'block'; return;
+  }
+  if(!isAdmin && isCodeUsed(code)){
+    errEl.textContent = 'This code has already been used. Each code allows one submission only.';
+    errEl.style.display = 'block'; return;
+  }
+
+  candidateName  = name;
+  candidateCode  = code;
+  candidateEmail = email;
+  loginTime      = new Date().toISOString();
+
+  if(!isAdmin) markCodeUsed(code);   // ONE ENTRY per code — locked the moment they start
+
+  document.getElementById('screen-login').classList.remove('active');
+  document.getElementById('screen-exam').classList.add('active');
+  startExam();
+}
+
+// ═══════════════════════════════════════════════════════════
+// EXAM SETUP
+// ═══════════════════════════════════════════════════════════
+function startExam(){
+  document.getElementById('tb-testname').textContent = TEST_NAME;
+  examEndTime = Date.now() + DURATION_MIN*60*1000;
+  startTime   = Date.now();
+  states[0][0].visited = true;
+  buildTabs();
+  buildWatermark();
+  initMonitoring();
+  render();
+  timerInterval = setInterval(tickTimer, 1000);
+}
+
+function buildTabs(){
+  let html = '';
+  SECTIONS.forEach((s,i)=>{
+    html += `<div class="stab ${i===curSec?'active':''}" onclick="switchSection(${i})">
+               ${s.name}<span class="stab-badge">${s.qs.length}Q · +${s.qmark}/\u2212${s.neg}</span>
+             </div>`;
+  });
+  document.getElementById('stabs').innerHTML = html;
+}
+
+function buildWatermark(){
+  const wm  = document.createElement('div');
+  wm.className = 'wm-overlay';
+  const text = (candidateName||'') + '  ·  ' + (candidateCode||'') + '  ·  SPACEMAN ACADEMY';
+  for(let i=0;i<12;i++){
+    const row = document.createElement('div');
+    row.className = 'wm-row';
+    if(i===0) row.style.marginTop = '-60px';
+    for(let j=0;j<6;j++){
+      const sp = document.createElement('span');
+      sp.textContent = text;
+      row.appendChild(sp);
+    }
+    wm.appendChild(row);
+  }
+  document.getElementById('screen-exam').appendChild(wm);
+}
+
+// ═══════════════════════════════════════════════════════════
+// ANTI-CHEAT MONITORING
+// ═══════════════════════════════════════════════════════════
+function initMonitoring(){
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.hidden && !submitted){
+      monitor.tabSwitch++;
+      triggerViolation('Tab switch detected. This activity is being logged. Please stay on the test page.');
+    }
+  });
+  window.addEventListener('blur', ()=>{ if(!submitted) monitor.blur++; });
+
+  document.addEventListener('keydown', (e)=>{
+    // Screenshot key
+    if(e.key==='PrintScreen'){
+      monitor.printScreen++;
+      triggerViolation('Screenshot attempt detected and logged. Screenshots are not permitted during the test.');
+    }
+    // DevTools
+    if(e.key==='F12' || (e.ctrlKey && e.shiftKey && (e.key==='I'||e.key==='J'||e.key==='C'))){
+      e.preventDefault();
+      monitor.devtools++;
+      triggerViolation('Developer tools are disabled during the test.');
+    }
+    // Copy / Print / View-source
+    if(e.ctrlKey && (e.key==='c'||e.key==='C'||e.key==='x'||e.key==='X'||
+                      e.key==='u'||e.key==='U'||e.key==='p'||e.key==='P'||
+                      e.key==='s'||e.key==='S')){
+      e.preventDefault();
+      monitor.copy++;
+      triggerViolation('Copy/print actions are disabled during the test and have been logged.');
+    }
+  });
+  document.addEventListener('contextmenu', e=>e.preventDefault());
+  document.addEventListener('copy', e=>{ e.preventDefault(); monitor.copy++; });
+}
+
+function triggerViolation(msg){
+  if(submitted) return;
+  violationCount++;
+  document.getElementById('vio-pill').style.display = 'inline-block';
+  document.getElementById('vio-count').textContent  = violationCount;
+
+  // AUTO-SUBMIT if violations exceed 10
+  if(violationCount > MAX_VIOLATIONS){
+    document.getElementById('warning-text').textContent =
+      'Too many violations detected (' + violationCount + '). Your test is being submitted automatically.';
+    document.getElementById('warning-overlay').style.display = 'flex';
+    setTimeout(()=>{
+      document.getElementById('warning-overlay').style.display = 'none';
+      doSubmit();
+    }, 2500);
+    return;
+  }
+
+  document.getElementById('warning-text').textContent = msg + ' (' + violationCount + ' flag' + (violationCount>1?'s':'')+' recorded.)';
+  document.getElementById('warning-overlay').style.display = 'flex';
+}
+function closeWarning(){ document.getElementById('warning-overlay').style.display = 'none'; }
+
+// ═══════════════════════════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════════════════════════
+function tickTimer(){
+  const remaining = examEndTime - Date.now();
+  if(remaining<=0){ clearInterval(timerInterval); doSubmit(); return; }
+  const totalSecs = Math.floor(remaining/1000);
+  const m = String(Math.floor(totalSecs/60)).padStart(2,'0');
+  const s = String(totalSecs%60).padStart(2,'0');
+  document.getElementById('timer-val').textContent = m+':'+s;
+  document.getElementById('timer-pill').classList.toggle('warn', remaining<120000);
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER / NAVIGATION
+// ═══════════════════════════════════════════════════════════
+function buildMatchTable(m){
+  var t=document.createElement('table'); t.className='match-table';
+  var hr=document.createElement('tr');
+  var h1=document.createElement('th'); h1.textContent='Column I'; hr.appendChild(h1);
+  var h2=document.createElement('th'); h2.textContent='Column II'; hr.appendChild(h2);
+  t.appendChild(hr);
+  var n=Math.max(m.left.length, m.right.length);
+  for(var i=0;i<n;i++){
+    var tr=document.createElement('tr');
+    var c1=document.createElement('td'); c1.textContent=m.left[i]||''; tr.appendChild(c1);
+    var c2=document.createElement('td'); c2.textContent=m.right[i]||''; tr.appendChild(c2);
+    t.appendChild(tr);
+  }
+  return t;
+}
+function buildDataTable(d){
+  var t=document.createElement('table'); t.className='data-table';
+  if(d.headers){ var hr=document.createElement('tr'); d.headers.forEach(function(h){ var th=document.createElement('th'); th.textContent=h; hr.appendChild(th); }); t.appendChild(hr); }
+  d.rows.forEach(function(r){ var tr=document.createElement('tr'); r.forEach(function(c){ var td=document.createElement('td'); td.textContent=c; tr.appendChild(td); }); t.appendChild(tr); });
+  return t;
+}
+
+function render(){
+  const sec = SECTIONS[curSec];
+  const q   = sec.qs[curQ];
+  const st  = states[curSec][curQ];
+
+  document.getElementById('q-topic').textContent = q.topic;
+  document.getElementById('q-num').textContent   = sec.name+' — Question '+(curQ+1)+' of '+sec.qs.length;
+  document.getElementById('marks-pos').textContent = '+'+sec.qmark;
+  document.getElementById('marks-neg').textContent = '\u2212'+sec.neg;
+  (function(){
+    var qEl=document.getElementById('q-text');
+    qEl.innerHTML='';
+    var stem=document.createElement('div'); stem.className='qstem'; stem.textContent=q.t; qEl.appendChild(stem);
+    if(q.match) qEl.appendChild(buildMatchTable(q.match));
+    if(q.dtable) qEl.appendChild(buildDataTable(q.dtable));
+    if(q.after){ var af=document.createElement('div'); af.className='q-after'; af.textContent=q.after; qEl.appendChild(af); }
+  })();
+
+  const optsHtml = q.o.map((opt,i)=>{
+    const sel = st.sel===i ? ' selected' : '';
+    return `<div class="opt${sel}" onclick="selectOpt(${i})">
+              <div class="opt-badge">${'ABCD'[i]}</div>
+              <div class="opt-text">${opt}</div>
+            </div>`;
+  }).join('');
+  document.getElementById('q-opts').innerHTML = optsHtml;
+  document.getElementById('btn-mark').classList.toggle('active', st.marked);
+
+  const prevBtn = document.getElementById('btn-prev');
+  prevBtn.classList.toggle('enabled', curQ>0 || curSec>0);
+
+  const nextBtn = document.getElementById('btn-next');
+  const isLastQOfSection = curQ === sec.qs.length-1;
+  const isLastSection    = curSec === SECTIONS.length-1;
+  if(!isLastQOfSection){
+    nextBtn.textContent = 'Save & Next →';
+    nextBtn.className   = 'btn-next';
+    nextBtn.onclick     = goNext;
+  } else if(!isLastSection){
+    nextBtn.textContent = 'Move to '+SECTIONS[curSec+1].name+' →';
+    nextBtn.className   = 'btn-next btn-move';
+    nextBtn.onclick     = moveToNextSection;
+  } else {
+    nextBtn.textContent = 'Submit Test';
+    nextBtn.className   = 'btn-next';
+    nextBtn.onclick     = confirmSubmit;
+  }
+  buildTabs();
+  buildPalette();
+}
+
+function selectOpt(i){ states[curSec][curQ].sel = i; render(); }
+function clearResponse(){ states[curSec][curQ].sel = null; render(); }
+function toggleMark(){ states[curSec][curQ].marked = !states[curSec][curQ].marked; render(); }
+
+function goNext(){
+  const sec = SECTIONS[curSec];
+  if(curQ < sec.qs.length-1){ curQ++; states[curSec][curQ].visited=true; render(); }
+}
+function goPrev(){
+  if(curQ>0){ curQ--; states[curSec][curQ].visited=true; render(); }
+  else if(curSec>0){ curSec--; curQ=SECTIONS[curSec].qs.length-1; states[curSec][curQ].visited=true; render(); }
+}
+function moveToNextSection(){
+  showAlert('Section saved. Moving to '+SECTIONS[curSec+1].name+'.');
+  setTimeout(()=>{ curSec++; curQ=0; states[curSec][0].visited=true; render(); }, 700);
+}
+function switchSection(i){ curSec=i; curQ=0; states[curSec][0].visited=true; render(); }
+function jumpTo(i){ curQ=i; states[curSec][curQ].visited=true; render(); }
+
+function buildPalette(){
+  let html = '';
+  SECTIONS[curSec].qs.forEach((q,i)=>{
+    const st=states[curSec][i];
+    let cls='pnum';
+    if(st.marked) cls+=' marked';
+    else if(st.sel!==null) cls+=' answered';
+    else if(st.visited) cls+=' not-answered';
+    if(i===curQ) cls+=' current';
+    html+=`<div class="${cls}" onclick="jumpTo(${i})">${i+1}</div>`;
+  });
+  document.getElementById('palette-grid').innerHTML = html;
+  document.getElementById('palette-title').textContent = 'Palette — '+SECTIONS[curSec].name;
+}
+
+// ═══════════════════════════════════════════════════════════
+// SUBMIT / SCORING
+// ═══════════════════════════════════════════════════════════
+function confirmSubmit(){
+  if(confirm('Submit the test? This cannot be undone.')) doSubmit();
+}
+
+let allTopicStats = {};
+let allQuestionResults = [];
+
+function doSubmit(){
+  if(submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+  if(candidateCode && candidateCode!==ADMIN_CODE) markCodeUsed(candidateCode);
+
+  let totalCorrect=0, totalIncorrect=0, totalSkipped=0, totalScore=0;
+  allTopicStats     = {};
+  allQuestionResults = [];
+
+  SECTIONS.forEach((sec,si)=>{
+    sec.qs.forEach((q,qi)=>{
+      const sel = states[si][qi].sel;
+      let status;
+      if(sel===null){ totalSkipped++; status='skipped'; }
+      else if(sel===q.a){ totalCorrect++; totalScore+=sec.qmark; status='correct'; }
+      else { totalIncorrect++; totalScore-=sec.neg; status='wrong'; }
+
+      if(!allTopicStats[q.topic]) allTopicStats[q.topic]={correct:0,total:0};
+      allTopicStats[q.topic].total++;
+      if(status==='correct') allTopicStats[q.topic].correct++;
+
+      allQuestionResults.push({
+        section:sec.name, qnumInSection:qi+1, topic:q.topic, questionText:q.t,
+        status, sel, correctAnswer:q.a, options:q.o, explanation:q.explanation
+      });
+    });
+  });
+
+  const maxScore   = SECTIONS.reduce((s,sec)=>s+sec.qs.length*sec.qmark, 0);
+  const elapsedSecs= Math.round((Date.now()-startTime)/1000);
+  const em = String(Math.floor(elapsedSecs/60)).padStart(2,'0');
+  const es = String(elapsedSecs%60).padStart(2,'0');
+  const logoutTime = new Date().toISOString();
+
+  document.getElementById('res-score').textContent   = totalScore.toFixed(1);
+  document.getElementById('res-max').textContent     = '/ '+maxScore;
+  document.getElementById('res-correct').textContent   = totalCorrect;
+  document.getElementById('res-incorrect').textContent = totalIncorrect;
+  document.getElementById('res-skipped').textContent   = totalSkipped;
+  document.getElementById('res-time').textContent      = em+':'+es;
+
+  buildTier(totalScore, maxScore);
+  buildTopicBars();
+  buildPerfList();
+
+  emailResult(totalScore.toFixed(1), totalCorrect, totalIncorrect, totalSkipped,
+              em+':'+es, maxScore, logoutTime);
+
+  document.getElementById('screen-exam').classList.remove('active');
+  document.getElementById('screen-result').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ═══════════════════════════════════════════════════════════
+// TIERS
+// ═══════════════════════════════════════════════════════════
+const TIERS = [
+  { min:85, label:"🏆 JRF Level", bg:"#1E2875", color:"#fff",
+    lines:["This is exactly the kind of performance that puts you in JRF range. Keep this rhythm.",
+           "Outstanding. If you sustain this accuracy, a JRF rank is well within reach."]},
+  { min:70, label:"🎯 NET Qualifying Level", bg:"#DCFCE7", color:"#15803d",
+    lines:["You're comfortably inside NET-qualifying territory. Tighten a few weak spots and JRF is next.",
+           "Solid, exam-ready performance. A bit more precision and you'll move into JRF range."]},
+  { min:50, label:"📈 Almost There — Borderline", bg:"#FEF3C7", color:"#92400e",
+    lines:["You're right at the edge. A few more focused sessions will tip you over.",
+           "Close — very close. Revisit the topics you missed and this gap closes fast."]},
+  { min:30, label:"🌱 Building Foundation", bg:"#EEF1FE", color:"#1E2875",
+    lines:["Good foundation forming. Focus on weak topics below — that's where real gains happen.",
+           "You're building the base every NET qualifier started with. Keep showing up."]},
+  { min:0,  label:"💪 Early Days", bg:"#F3F4F6", color:"#4B5563",
+    lines:["Every qualifier had a first attempt that looked like this. What matters is what you do next.",
+           "Today's score is your starting line, not your ceiling."]}
+];
+
+function buildTier(score, maxScore){
+  const pct  = Math.max(0,(score/maxScore)*100);
+  const tier = TIERS.find(t=>pct>=t.min)||TIERS[TIERS.length-1];
+  const line = tier.lines[Math.floor(Math.random()*tier.lines.length)];
+  const badge= document.getElementById('tier-badge');
+  badge.textContent  = tier.label;
+  badge.style.background = tier.bg;
+  badge.style.color  = tier.color;
+  document.getElementById('tier-msg').textContent = line;
+  document.getElementById('res-quickmsg').textContent =
+    pct>=70 ? "Great work — level and topic breakdown below." :
+    pct>=30 ? "Good effort — see where to focus below." :
+    "Let's turn this into progress — see breakdown below.";
+}
+
+// ═══════════════════════════════════════════════════════════
+// TOPIC BARS
+// ═══════════════════════════════════════════════════════════
+function buildTopicBars(){
+  let html='';
+  Object.keys(allTopicStats).forEach(topic=>{
+    const stat=allTopicStats[topic];
+    const pct=Math.round((stat.correct/stat.total)*100);
+    html+=`<div class="topic-bar-row">
+      <div class="topic-bar-label"><span>${topic}</span><span>${stat.correct}/${stat.total}</span></div>
+      <div class="topic-bar-track"><div class="topic-bar-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  });
+  document.getElementById('topic-bars').innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════════
+// PERFORMANCE LIST (compact — no full question text)
+// ═══════════════════════════════════════════════════════════
+function buildPerfList(){
+  let html=''; let qCounter=0;
+  allQuestionResults.forEach(r=>{
+    qCounter++;
+    const statusLabel = r.status==='correct' ? 'Correct' : r.status==='wrong' ? 'Incorrect' : 'Skipped';
+    let detail='';
+    if(r.status==='skipped'){
+      detail = `<div class="perf-detail"><div class="perf-skipped-note">Not attempted.</div>
+        <div class="perf-correct-answer">✓ Correct answer: ${r.options[r.correctAnswer]}</div>
+        <div class="perf-explanation">${r.explanation}</div></div>`;
+    } else if(r.status==='correct'){
+      detail = `<div class="perf-detail">
+        <div class="perf-correct-answer">✓ Your answer: ${r.options[r.sel]} — Correct!</div>
+        <div class="perf-explanation">${r.explanation}</div></div>`;
+    } else {
+      detail = `<div class="perf-detail">
+        <div class="perf-your-answer">✗ Your answer: ${r.options[r.sel]}</div>
+        <div class="perf-correct-answer">✓ Correct answer: ${r.options[r.correctAnswer]}</div>
+        <div class="perf-explanation">${r.explanation}</div></div>`;
+    }
+    html+=`<div class="perf-row">
+      <div class="perf-row-header">
+        <div class="perf-row-left">
+          <span class="perf-qnum">Q${qCounter}</span>
+          <span class="perf-topic">${r.topic}</span>
+          <span style="font-size:11px;color:var(--text3);">${r.section}</span>
+        </div>
+        <span class="perf-status ${r.status}">${statusLabel}</span>
+      </div>
+      ${detail}
+    </div>`;
+  });
+  document.getElementById('perf-list').innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════════
+// EMAIL RESULT TO GMAIL (via Web3Forms — no backend/script)
+// Uses fetch() so the send is verified (not silent). keepalive
+// lets it finish even if the student closes the tab.
+// ═══════════════════════════════════════════════════════════
+function emailResult(score, correct, incorrect, skipped, timeTaken, maxScore, logoutTime){
+  try{
+    if(!WEB3FORMS_KEY || WEB3FORMS_KEY.indexOf("YOUR_ACCESS_KEY") !== -1){
+      console.error('Web3Forms access key not set — result not emailed.');
+      return;
+    }
+    const topicSummary = Object.keys(allTopicStats).map(function(k){
+      return k + ": " + allTopicStats[k].correct + "/" + allTopicStats[k].total;
+    }).join("  |  ");
+
+    const payload = {
+      access_key: WEB3FORMS_KEY,
+      subject:    "Test Submitted — " + candidateName + " — " + score + "/" + maxScore + " — " + TEST_NAME,
+      from_name:  "Spaceman Academy Tests",
+      Name:               candidateName,
+      Email:              candidateEmail,
+      "Test Code":        candidateCode,
+      Test:               TEST_NAME,
+      Score:              score + " / " + maxScore,
+      Correct:            correct,
+      Incorrect:          incorrect,
+      Skipped:            skipped,
+      "Total Attempted":  (correct + incorrect),
+      "Time Taken":       timeTaken,
+      "Login Time":       loginTime,
+      "Logout Time":      logoutTime,
+      Violations:         violationCount,
+      "Tab Switches":     monitor.tabSwitch,
+      "Blur Events":      monitor.blur,
+      "Screenshot Tries": monitor.printScreen,
+      "Copy Tries":       monitor.copy,
+      "DevTools Tries":   monitor.devtools,
+      "Topic-wise":       topicSummary,
+      "Submitted At":     new Date().toISOString()
+    };
+
+    fetch("https://api.web3forms.com/submit", {
+      method:    "POST",
+      headers:   { "Content-Type": "application/json", "Accept": "application/json" },
+      body:      JSON.stringify(payload),
+      keepalive: true
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(data && data.success){ console.log('Result emailed to ' + NOTIFY_EMAIL); }
+      else { console.error('Web3Forms did not accept the submission:', data); }
+    })
+    .catch(function(err){ console.error('Email send failed:', err); });
+  }catch(err){
+    console.error('Email send error:', err);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// DOWNLOAD REPORT (question + correct answer only, no explanations)
+// ═══════════════════════════════════════════════════════════
+function downloadReport(){
+  const score    = document.getElementById('res-score').textContent;
+  const maxScore = document.getElementById('res-max').textContent;
+  const correct  = document.getElementById('res-correct').textContent;
+  const incorrect= document.getElementById('res-incorrect').textContent;
+  const skipped  = document.getElementById('res-skipped').textContent;
+  const time     = document.getElementById('res-time').textContent;
+  const tier     = document.getElementById('tier-badge').textContent;
+
+  let out  = 'SPACEMAN ACADEMY — ' + TEST_NAME.toUpperCase() + ' REPORT\n';
+  out     += '='.repeat(52)+'\n\n';
+  out     += 'Name:   '+candidateName+'\n';
+  out     += 'Score:  '+score+' '+maxScore+'\n';
+  out     += 'Level:  '+tier+'\n';
+  out     += 'Correct: '+correct+'  |  Incorrect: '+incorrect+'  |  Skipped: '+skipped+'\n';
+  out     += 'Time Taken: '+time+'\n\n';
+  out     += 'TOPIC-WISE PERFORMANCE\n'+'-'.repeat(40)+'\n';
+  Object.keys(allTopicStats).forEach(topic=>{
+    const s=allTopicStats[topic];
+    out += topic+': '+s.correct+'/'+s.total+'\n';
+  });
+  out     += '\nQUESTIONS & CORRECT ANSWERS\n'+'-'.repeat(40)+'\n';
+  let qc=0;
+  allQuestionResults.forEach(r=>{
+    qc++;
+    out += '\nQ'+qc+'. '+r.questionText+'\n';
+    out += 'Correct Answer: '+r.options[r.correctAnswer]+'\n';
+  });
+  out     += '\n\nSpaceman Academy for Life Sciences\n';
+  out     += 'Generated: '+new Date().toLocaleString()+'\n';
+
+  const blob = new Blob([out],{type:'text/plain'});
+  const a    = document.createElement('a');
+  a.href     = URL.createObjectURL(blob);
+  a.download = TEST_PREFIX+'_Report_'+(candidateName||'Student').replace(/\s+/g,'_')+'.txt';
+  a.click();
+}
+
+// ═══════════════════════════════════════════════════════════
+// ALERT MODAL
+// ═══════════════════════════════════════════════════════════
+function showAlert(msg){
+  document.getElementById('alert-msg').textContent = msg;
+  document.getElementById('alert-overlay').style.display = 'flex';
+}
+function closeAlert(){ document.getElementById('alert-overlay').style.display='none'; }
+
+// Apply per-test config to the login screen + tab title on load
+(function(){
+  var t = document.getElementById('login-title');
+  if(t && typeof TEST_TITLE !== 'undefined') t.textContent = TEST_TITLE;
+  if(typeof TEST_NAME !== 'undefined') document.title = 'Spaceman Academy — ' + TEST_NAME;
+})();
+</script>
+</body>
+</html>
